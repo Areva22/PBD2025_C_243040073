@@ -18,24 +18,18 @@ WHERE OrderQty >= 2
 GROUP BY ProductID;
 
 -- jawaban 4
-SELECT ProductID, SUM (LineTotal) AS TotalUang
+SELECT ProductID, SUM (LineTotal) AS TotalQty
 FROM Sales.SalesOrderDetail
-WHERE OrderQty >= 2
 GROUP BY ProductID
-HAVING SUM (LineTotal) > 50000;
+HAVING SUM (LineTotal) >= 2;
 
 -- jawaban 5 
-SELECT ProductID, SUM (LineTotal) AS TotalUang
+SELECT ProductID, LineTotal
 FROM Sales.SalesOrderDetail
-WHERE OrderQty >= 2
-GROUP BY ProductID
-HAVING SUM (LineTotal) > 50000
-ORDER BY TotalUang DESC;
+ORDER BY LineTotal DESC;
+
 
 -- jawaban 6 
-SELECT TOP 10 ProductID, SUM (LineTotal) AS TotalUang
+SELECT TOP 10 ProductID, LineTotal
 FROM Sales.SalesOrderDetail
-WHERE OrderQty >= 2
-GROUP BY ProductID
-HAVING SUM (LineTotal) > 50000
-ORDER BY TotalUang DESC;
+ORDER BY LineTotal DESC;
